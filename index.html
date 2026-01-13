@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Learnining</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <!-- Main application container -->
+    <div class="app">
+
+        <!-- Navigation panel -->
+        <nav class="panel navbar" aria-label="Primary">
+            <div class="panel-header">Navigation</div>
+            <div class="panel-content">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item" data-section="1"><a href="#section-1">Section 1</a></li>
+                    <li class="nav-item locked" data-section="2"><a href="#section-2" aria-disabled="true">Section 2</a></li>
+                    <li class="nav-item locked" data-section="3"><a href="#section-3" aria-disabled="true">Section 3</a></li>
+                    <li class="nav-item locked" data-section="4"><a href="#section-4" aria-disabled="true">Section 4</a></li>
+                    <li class="nav-item locked" data-section="5"><a href="#section-5" aria-disabled="true">Section 5</a></li>
+                </ul>
+            </div>
+            <div class="panel-footer">
+                <button class="reset-btn" id="resetBtn" type="button" aria-label="Reset all sections">Reset Progress</button>
+            </div>
+        </nav>
+
+        <!-- Workspace panel -->
+        <main class="panel workspace" role="main">
+            <div class="panel-header">Workspace</div>
+            <div class="panel-content">
+                <h2 id="sectionTitle">Section 1</h2>
+                <button class="tool-btn" id="completeBtn" type="button" aria-label="Mark this section complete">Mark Complete</button>
+            </div>
+        </main>
+
+        <!-- Toolbox panel -->
+        <aside class="panel toolbox" aria-label="Toolbox">
+            <div class="panel-header">Toolbox</div>
+            <div class="panel-content">
+                <div class="tool-list">
+                    <button class="tool-btn" type="button">Select</button>
+                    <button class="tool-btn" type="button">Move</button>
+                    <button class="tool-btn" type="button">Draw</button>
+                    <button class="tool-btn" type="button">Erase</button>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+</body>
+</html>
