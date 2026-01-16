@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Electrical Learnining</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="main.js" defer></script>
+    <script type="module" src="js/app.js"></script>
 </head>
 <body>
     <!-- Main application container -->
@@ -16,8 +16,8 @@
             <div class="panel-header">Navigation</div>
             <div class="panel-content">
                 <ul class="nav-list" id="navList">
-                    <li class="nav-item" data-section="1"><a href="#section-1">Section 1</a></li>
-                    <li class="nav-item locked" data-section="2"><a href="#section-2" aria-disabled="true">Section 2</a></li>
+                    <li class="nav-item" data-section="1"><a href="#section-1">Pioneer</a></li>
+                    <li class="nav-item locked" data-section="2"><a href="#section-2" aria-disabled="true">Controller</a></li>
                     <li class="nav-item locked" data-section="3"><a href="#section-3" aria-disabled="true">Section 3</a></li>
                     <li class="nav-item locked" data-section="4"><a href="#section-4" aria-disabled="true">Section 4</a></li>
                     <li class="nav-item locked" data-section="5"><a href="#section-5" aria-disabled="true">Section 5</a></li>
@@ -28,12 +28,19 @@
             </div>
         </nav>
 
+        
         <!-- Workspace panel -->
         <main class="panel workspace" role="main">
             <div class="panel-header">Workspace</div>
             <div class="panel-content">
                 <h2 id="sectionTitle">Section 1</h2>
+                <p id="sectionBody">This is the content area for Section 1. Complete it to unlock the next section.</p>
                 <button class="tool-btn" id="completeBtn" type="button" aria-label="Mark this section complete">Mark Complete</button>
+                <p id="progressNote" style="margin-top:10px;">Complete this section to unlock the next.</p>
+                <div id="canvasContainer" class="canvas-container" aria-label="Workspace Canvases"></div>
+                <script>
+                    // Ensure trash can exists inside canvas for deletion (kept inline to guarantee DOM placement)
+                </script>
             </div>
         </main>
 
@@ -41,11 +48,11 @@
         <aside class="panel toolbox" aria-label="Toolbox">
             <div class="panel-header">Toolbox</div>
             <div class="panel-content">
-                <div class="tool-list">
-                    <button class="tool-btn" type="button">Select</button>
-                    <button class="tool-btn" type="button">Move</button>
-                    <button class="tool-btn" type="button">Draw</button>
-                    <button class="tool-btn" type="button">Erase</button>
+                <div class="block-palette" aria-label="Block Palette" style="margin-top:12px;">
+                    <div class="tool-block" draggable="true" data-block="square" aria-label="Square"></div>
+                    <div class="tool-block" draggable="true" data-block="rectangle" aria-label="Rectangle"></div>
+                    <div class="tool-block" draggable="true" data-block="circle" aria-label="Circle"></div>
+                    <div class="tool-block" draggable="true" data-block="text" aria-label="Text"></div>
                 </div>
             </div>
         </aside>

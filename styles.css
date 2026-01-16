@@ -7,9 +7,23 @@
     --gap: 12px;
 }
 
-* { box-sizing: border-box; }
+* { 
+    box-sizing: border-box; 
+}
 
-html, body { height: 100%; }
+/* Specific size for text tool in palette */
+.block-palette .tool-block[data-block="text"] {
+    width: 80px;
+    height: 41px;
+}
+/* Specific size for rectangle tool in palette */
+.block-palette .tool-block[data-block="rectangle"] {
+    width: 120px;
+    height: 60px;
+}
+html, body { 
+    height: 100%; 
+}
 
 body {
     margin: 0;
@@ -35,8 +49,13 @@ body {
     overflow: hidden;
 }
 
-.navbar, .toolbox { width: 240px; }
-.workspace { flex: 1; }
+.navbar, .toolbox { 
+    width: 240px; 
+}
+
+.workspace { 
+    flex: 1; 
+}
 
 .panel-header {
     padding: 12px 14px;
@@ -44,7 +63,9 @@ body {
     border-bottom: 1px solid var(--border);
 }
 
-.panel-content { padding: 12px; overflow: auto; }
+.panel-content { 
+    padding: 12px; overflow: auto; 
+}
 
 /* Navbar */
 .nav-list {
@@ -64,7 +85,9 @@ body {
     text-decoration: none;
     transition: background-color .15s ease, opacity .15s ease;
 }
-.nav-item a:hover { background: #111; }
+.nav-item a:hover { 
+    background: #111; 
+}
 
 /* Locked and completed states */
 .nav-item.locked a {
@@ -98,7 +121,9 @@ body {
     color: var(--text);
     cursor: pointer;
 }
-.tool-btn:hover { background: #111; }
+.tool-btn:hover { 
+    background: #111; 
+}
 
 /* Panel footer (navbar bottom area) */
 .panel-footer {
@@ -116,4 +141,214 @@ body {
     color: var(--text);
     cursor: pointer;
 }
-.reset-btn:hover { background: #111; }
+.reset-btn:hover { 
+    background: #111; 
+}
+
+/* Toast notification */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%) translateY(8px);
+    background: #111;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 9999;
+}
+.toast.toast--visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Block palette (toolbox) */
+.block-palette {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tool-block {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    background: transparent;
+    cursor: grab;
+    user-select: none;
+}
+.tool-block:active { cursor: grabbing; }
+
+/* Workspace canvas */
+.workspace-canvas {
+    position: relative;
+    margin-top: 12px;
+    min-height: 420px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    background: transparent;
+    overflow: hidden;
+}
+
+/* SVG layer for wires */
+.wire-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.wire-svg .wire {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Palette previews to match placed blocks */
+.block-palette .tool-block {
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    position: relative;
+}
+.block-palette .tool-block[data-block="circle"] {
+    border-radius: 50%;
+}
+
+.placed-block {
+    position: absolute;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    background: #111;
+    cursor: move;
+    padding: 0;
+    box-sizing: border-box;
+}
+.placed-block .label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--text);
+    pointer-events: none;
+    user-select: none;
+    text-align: center;
+    white-space: nowrap;
+}
+.placed-block.square, .placed-block.circle { width: 80px; height: 80px; }
+.placed-block.rectangle { width: 120px; height: 60px; }
+.placed-block.circle { border-radius: 50%; }
+.placed-block.text {
+    padding: 8px 10px;
+    min-width: 80px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Game items */
+.placed-block.battery { width: 80px; height: 41px; }
+.placed-block.lamp { width: 80px; height: 80px; }
+.placed-block.lamp.lit {
+    box-shadow: 0 0 16px 6px rgba(255, 230, 128, 0.35);
+    background: #222;
+}
+
+/* Terminals for components */
+.placed-block .terminal {
+    position: absolute;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--text);
+    pointer-events: none;
+    user-select: none;
+}
+.placed-block.battery .terminal.neg { left: 6px; top: 50%; transform: translateY(-50%); }
+.placed-block.battery .terminal.pos { right: 6px; top: 50%; transform: translateY(-50%); }
+.placed-block.lamp .terminal {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+}
+.placed-block.lamp .terminal.a { left: 6px; top: 50%; transform: translate(-50%, -50%); }
+.placed-block.lamp .terminal.b { right: 6px; top: 50%; transform: translate(50%, -50%); }
+
+/* Switch component */
+.placed-block.switch { width: 80px; height: 41px; }
+.placed-block.switch .label { /* reuse centered label */ }
+.placed-block.switch .terminal {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+}
+.placed-block.switch .terminal.a { left: 6px; top: 50%; transform: translate(-50%, -50%); }
+.placed-block.switch .terminal.b { right: 6px; top: 50%; transform: translate(50%, -50%); }
+.placed-block.switch.closed { box-shadow: 0 0 0 2px var(--border) inset; }
+
+/* Wire representation */
+.wire {
+    position: absolute;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    transform-origin: left center;
+}
+
+/* Trashcan inside canvas */
+.trashcan {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    z-index: 3;
+}
+.trashcan--highlight {
+    background: #111;
+    box-shadow: 0 0 0 2px var(--border) inset;
+}
+
+/* Canvas reset button */
+.canvas-reset {
+    position: absolute;
+    right: 64px;
+    bottom: 8px;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 3;
+}
+.canvas-reset:hover { background: #111; }
